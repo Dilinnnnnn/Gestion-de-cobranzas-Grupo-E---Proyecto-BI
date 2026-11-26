@@ -1,0 +1,93 @@
+/// Hecho de gestiones de cobranza realizadas por cliente y fecha.
+table hecho_gestion
+	lineageTag: eebfcfeb-c1d9-46d2-9dff-6775308e60e7
+
+	/// Gestiones de tipo llamada.
+	measure Gestiones_Llamadas = CALCULATE ( COUNTROWS ( hecho_gestion ), hecho_gestion[sk_tipo_actividad] = 1 )
+		formatString: #,##0
+		displayFolder: 03 Gestión
+		lineageTag: a7db0fda-a201-4c46-a757-83dbf1b1234f
+
+	/// Gestiones de tipo correo.
+	measure Gestiones_Correos = CALCULATE ( COUNTROWS ( hecho_gestion ), hecho_gestion[sk_tipo_actividad] = 2 )
+		formatString: #,##0
+		displayFolder: 03 Gestión
+		lineageTag: 3cdbeaf0-8d33-497a-94ea-b65a89eedaa1
+
+	/// Gestiones de tipo observación.
+	measure Gestiones_Observaciones = CALCULATE ( COUNTROWS ( hecho_gestion ), hecho_gestion[sk_tipo_actividad] = 3 )
+		formatString: #,##0
+		displayFolder: 03 Gestión
+		lineageTag: c849d11a-9da8-43b4-9615-1451558c6bb3
+
+	/// Total de gestiones de cobranza.
+	measure Gestiones_Totales = COUNTROWS ( hecho_gestion )
+		formatString: #,##0
+		displayFolder: 03 Gestión
+		lineageTag: 497ab580-771b-4ebb-bfc3-ba048604a2e7
+
+	/// Recaudo promedio por gestión.
+	measure Recaudo_Por_Gestion = DIVIDE ( [Recaudo], [Gestiones_Totales] )
+		formatString: #,##0.00
+		displayFolder: 03 Gestión
+		lineageTag: 4189d46b-90a4-4962-af91-2121f227c1fa
+
+	column sk_gestion
+		dataType: int64
+		isKey
+		isNullable: false
+		lineageTag: 61bc0341-623c-4150-84ac-18523b65a338
+		sourceColumn: sk_gestion
+
+	column id_origen
+		dataType: int64
+		isHidden
+		lineageTag: f2e6e21d-2d83-4423-ab4c-ed0b57b55cea
+		sourceColumn: id_origen
+
+	column sk_tipo_actividad
+		dataType: int64
+		isHidden
+		lineageTag: 37d03161-0156-42b9-88f9-c9956cdea646
+		sourceColumn: sk_tipo_actividad
+
+	column sk_cliente
+		dataType: int64
+		isHidden
+		lineageTag: 065036f4-cc28-46e4-8d94-5fde23842fc6
+		sourceColumn: sk_cliente
+
+	column sk_empresa
+		dataType: int64
+		isHidden
+		lineageTag: 169a86ee-06c9-4339-bcf3-69205ddcee5b
+		sourceColumn: sk_empresa
+
+	column sk_tiempo
+		dataType: int64
+		isHidden
+		lineageTag: 2d89eaaa-bb7f-4742-9061-fa5fd27b993f
+		sourceColumn: sk_tiempo
+
+	column sk_resultado
+		dataType: int64
+		isHidden
+		lineageTag: e509bd89-57a8-4d7c-9560-54bfa66f9e08
+		sourceColumn: sk_resultado
+
+	column cantidad
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4f511f67-aa23-4626-85fe-184c8ed10d34
+		summarizeBy: sum
+		sourceColumn: cantidad
+
+	partition hecho_gestion = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="hecho_gestion"]}[Data]
+				in
+				    Datos
+

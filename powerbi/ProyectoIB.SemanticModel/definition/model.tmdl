@@ -1,0 +1,28 @@
+model ProyectoIB
+	culture: es-EC
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-EC
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["MCP-PBIModeling"]
+
+ref table dim_cliente
+ref table dim_empresa
+ref table dim_estado_honorario
+ref table dim_metodo_pago
+ref table dim_rango_aging
+ref table dim_resultado_llamada
+ref table dim_tiempo
+ref table dim_tipo_actividad
+ref table hecho_honorario
+ref table hecho_pago
+ref table hecho_gestion
+ref table vw_conversion_llamadas
+
+ref cultureInfo es-EC
+

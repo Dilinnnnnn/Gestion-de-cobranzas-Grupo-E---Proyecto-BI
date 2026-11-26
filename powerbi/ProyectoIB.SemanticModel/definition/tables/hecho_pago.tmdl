@@ -1,0 +1,63 @@
+/// Hecho de pagos recibidos por honorario, fecha y método.
+table hecho_pago
+	lineageTag: e6877702-cea5-48e3-a214-a3dab286f055
+
+	/// Recaudo total registrado en pagos.
+	measure Recaudo = SUM ( hecho_pago[monto] )
+		formatString: #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: 5409bb4c-b012-4e31-8477-d27c0b207de0
+
+	column id_pago
+		dataType: int64
+		isKey
+		isNullable: false
+		lineageTag: 906dade8-e0ba-407a-abf0-e11973875e5f
+		sourceColumn: id_pago
+
+	column id_honorario
+		dataType: int64
+		isHidden
+		lineageTag: 1c07125a-5898-40c6-aa48-48b8e8bdc396
+		sourceColumn: id_honorario
+
+	column sk_cliente
+		dataType: int64
+		isHidden
+		lineageTag: 7d3bb7d6-86bc-4109-9b22-ac1e007d9345
+		sourceColumn: sk_cliente
+
+	column sk_empresa
+		dataType: int64
+		isHidden
+		lineageTag: 42df7122-11d1-4074-a7c6-6ea2e8480097
+		sourceColumn: sk_empresa
+
+	column sk_tiempo
+		dataType: int64
+		isHidden
+		lineageTag: 1c220f14-f555-40a9-b9e5-d4888185a532
+		sourceColumn: sk_tiempo
+
+	column sk_metodo
+		dataType: int64
+		isHidden
+		lineageTag: 86b5c31a-185e-46aa-b3e6-9829ca17e2c7
+		sourceColumn: sk_metodo
+
+	column monto
+		dataType: decimal
+		formatString: #,##0.00
+		lineageTag: 55bdbd48-9fa4-44b9-a1e1-b9b5f474ef02
+		summarizeBy: sum
+		sourceColumn: monto
+
+	partition hecho_pago = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="hecho_pago"]}[Data]
+				in
+				    Datos
+

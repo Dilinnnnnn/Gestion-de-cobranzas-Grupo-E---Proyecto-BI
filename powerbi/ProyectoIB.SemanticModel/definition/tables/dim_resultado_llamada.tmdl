@@ -1,0 +1,26 @@
+/// Resultado de la gestión telefónica (literales del origen).
+table dim_resultado_llamada
+	lineageTag: 183425c7-aeed-4687-992f-b9ab7392f752
+
+	column sk_resultado
+		dataType: int64
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: 45fbb00b-2e2a-4cfe-8722-39419fd1e0b0
+		sourceColumn: sk_resultado
+
+	column resultado
+		dataType: string
+		lineageTag: e853bc22-9177-4ad5-889d-a55c4b255240
+		sourceColumn: resultado
+
+	partition dim_resultado_llamada = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="dim_resultado_llamada"]}[Data]
+				in
+				    Datos
+

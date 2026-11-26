@@ -1,0 +1,38 @@
+/// Dimensión de clientes anonimizados (hash SHA-256 de cédula y seudónimo).
+table dim_cliente
+	lineageTag: e77d5687-9566-44ed-935b-b6ef7f274b28
+
+	column sk_cliente
+		dataType: int64
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: f7b05d8a-1306-44fb-941c-064ea532e460
+		sourceColumn: sk_cliente
+
+	column id_cliente_origen
+		dataType: int64
+		isHidden
+		lineageTag: b650c523-de84-4f7b-80d3-243155d8935c
+		sourceColumn: id_cliente_origen
+
+	column cliente_anonimo
+		dataType: string
+		lineageTag: 0e9c3194-fc08-4942-86b9-1d7d56fd3758
+		sourceColumn: cliente_anonimo
+
+	column cedula_hash
+		dataType: string
+		isHidden
+		lineageTag: d987c1ea-2078-43a0-9515-6ef1caf9e02c
+		sourceColumn: cedula_hash
+
+	partition dim_cliente = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="dim_cliente"]}[Data]
+				in
+				    Datos
+

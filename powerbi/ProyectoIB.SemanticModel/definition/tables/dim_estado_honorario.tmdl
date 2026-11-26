@@ -1,0 +1,26 @@
+/// Estado del honorario en el sistema de origen.
+table dim_estado_honorario
+	lineageTag: f2254604-7bcc-4df2-abdc-321915b1cd0c
+
+	column sk_estado
+		dataType: int64
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: 9e3e7cda-f5db-4355-a0c9-0e62cc7c9405
+		sourceColumn: sk_estado
+
+	column estado
+		dataType: string
+		lineageTag: 119077da-4e0e-4b4e-b7c7-7018646fdb75
+		sourceColumn: estado
+
+	partition dim_estado_honorario = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="dim_estado_honorario"]}[Data]
+				in
+				    Datos
+

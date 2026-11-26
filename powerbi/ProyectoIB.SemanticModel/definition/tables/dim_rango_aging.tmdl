@@ -1,0 +1,33 @@
+/// Rangos de antigüedad de la deuda a la fecha de corte 21/11/2026.
+table dim_rango_aging
+	lineageTag: 49c4ae87-0fd5-419e-8281-c28beac92281
+
+	column sk_rango_aging
+		dataType: int64
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: 6abf1395-6a45-4221-84a2-1b5330f3d151
+		sourceColumn: sk_rango_aging
+
+	column rango
+		dataType: string
+		lineageTag: f8cc1b49-e936-4aff-b53c-9cfadb640f20
+		sourceColumn: rango
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		isHidden
+		lineageTag: d44051c8-69c6-44be-8023-2ac6f0437386
+		sourceColumn: orden
+
+	partition dim_rango_aging = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="dim_rango_aging"]}[Data]
+				in
+				    Datos
+

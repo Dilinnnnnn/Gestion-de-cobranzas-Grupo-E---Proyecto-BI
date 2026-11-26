@@ -1,0 +1,37 @@
+/// Dimensión de empresas (estudio jurídico).
+table dim_empresa
+	lineageTag: b25288e4-d6da-4713-a256-080465756773
+
+	column sk_empresa
+		dataType: int64
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: d60c2592-c9d7-401f-aac9-18a7e48af7fc
+		sourceColumn: sk_empresa
+
+	column id_empresa_origen
+		dataType: int64
+		isHidden
+		lineageTag: a7b90352-930b-403a-9175-f55e8870b5b0
+		sourceColumn: id_empresa_origen
+
+	column nombre
+		dataType: string
+		lineageTag: e708069c-0ad8-4f1d-8dc4-d63ee6c9a43a
+		sourceColumn: nombre
+
+	column ruc
+		dataType: string
+		lineageTag: 4b1c8771-1b2f-4cc3-9712-76b436cd41e0
+		sourceColumn: ruc
+
+	partition dim_empresa = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="dim_empresa"]}[Data]
+				in
+				    Datos
+

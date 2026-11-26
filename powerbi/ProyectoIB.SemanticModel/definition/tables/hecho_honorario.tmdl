@@ -1,0 +1,156 @@
+/// Hecho de honorarios: monto inicial, saldo y monto recuperado por honorario.
+table hecho_honorario
+	lineageTag: c885fa51-736b-410e-81d3-4be90f5fa244
+
+	/// Monto original de los honorarios.
+	measure Monto_Inicial = SUM ( hecho_honorario[monto_total] )
+		formatString: #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: d5079382-5e63-4d10-862a-cf42ad8b7b3d
+
+	/// Saldo pendiente a la fecha de corte.
+	measure Saldo_Pendiente = SUM ( hecho_honorario[saldo] )
+		formatString: #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: 6e7230d9-2295-4b71-852e-4f4780f11a7f
+
+	/// Monto recuperado acumulado.
+	measure Total_Recuperado = SUM ( hecho_honorario[monto_recuperado] )
+		formatString: #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: 7104361a-6ad8-47a1-a4fe-798185dc17b9
+
+	/// Cantidad de honorarios.
+	measure Honorarios = COUNTROWS ( hecho_honorario )
+		formatString: #,##0
+		displayFolder: 01 Indicadores
+		lineageTag: 383de5c0-f3d5-479d-956d-383efa679e3c
+
+	/// Honorarios con saldo pendiente mayor que cero.
+	measure Honorarios_Con_Saldo = CALCULATE ( COUNTROWS ( hecho_honorario ), hecho_honorario[saldo] > 0 )
+		formatString: #,##0
+		displayFolder: 01 Indicadores
+		lineageTag: fa4d183a-a0e4-497d-b84a-919bde1a961d
+
+	/// Porcentaje del saldo con más de 60 días de atraso.
+	measure Pct_Saldo_Mas_60 = DIVIDE ( CALCULATE ( [Saldo_Pendiente], hecho_honorario[dias_atraso] > 60 ), [Saldo_Pendiente], 0 )
+		formatString: 0.0%
+		displayFolder: 02 Porcentajes
+		lineageTag: 96e07070-5405-485b-b8a4-a10a1b35a57e
+
+	/// Porcentaje de honorarios con saldo y más de 60 días.
+	measure Pct_Honorarios_Mas_60 = DIVIDE ( CALCULATE ( COUNTROWS ( hecho_honorario ), hecho_honorario[dias_atraso] > 60 ), [Honorarios_Con_Saldo], 0 )
+		formatString: 0.0%
+		displayFolder: 02 Porcentajes
+		lineageTag: f0c744f8-b8ab-409e-883e-12ba21c960b4
+
+	/// Porcentaje de honorarios totalmente pagados.
+	measure Pct_Pagados = DIVIDE ( CALCULATE ( COUNTROWS ( hecho_honorario ), hecho_honorario[saldo] = 0 ), [Honorarios], 0 )
+		formatString: 0.0%
+		displayFolder: 02 Porcentajes
+		lineageTag: 838b2f0a-6f58-40e4-94e7-03d4c26713a8
+
+	/// Saldo agrupado por fecha de vencimiento (relación inactiva).
+	measure Saldo_Por_Vencimiento = CALCULATE ( [Saldo_Pendiente], USERELATIONSHIP ( hecho_honorario[sk_tiempo_vencimiento], dim_tiempo[sk_tiempo] ) )
+		formatString: #,##0.00
+		displayFolder: 04 Avanzadas
+		lineageTag: 5ad48eb0-1cf1-408b-b6df-037f1050e76c
+
+	/// Porcentaje recuperado sobre el monto inicial.
+	measure Pct_Recuperado = DIVIDE ( [Total_Recuperado], [Monto_Inicial], 0 )
+		formatString: 0.0%
+		displayFolder: 02 Porcentajes
+		lineageTag: e227934d-60f5-4ea5-8dea-532465455d8e
+
+	/// Saldo pendiente solo cuando es mayor que cero (oculta rangos pagados en gráficos y matriz).
+	measure Saldo_En_Mora = IF ( [Saldo_Pendiente] > 0, [Saldo_Pendiente] )
+		formatString: #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: 3f0c9a52-7b1e-4d6a-9a10-5c2d8e7f1a01
+
+	column id_honorario
+		dataType: int64
+		isKey
+		isNullable: false
+		lineageTag: 6552cc61-8b7f-40ae-91b9-a120429ae5ad
+		sourceColumn: id_honorario
+
+	column sk_cliente
+		dataType: int64
+		isHidden
+		lineageTag: 55afe937-3d8d-4317-be1e-0c3932d82753
+		sourceColumn: sk_cliente
+
+	column sk_empresa
+		dataType: int64
+		isHidden
+		lineageTag: b19492f9-c306-4a7f-9de9-b45a35def341
+		sourceColumn: sk_empresa
+
+	column sk_tiempo_inicio
+		dataType: int64
+		isHidden
+		lineageTag: fa482100-cb4c-419a-a40e-8da0a903b6c9
+		sourceColumn: sk_tiempo_inicio
+
+	column sk_tiempo_vencimiento
+		dataType: int64
+		isHidden
+		lineageTag: a2dbeafa-a019-4028-9fa7-2fcdef304f9a
+		sourceColumn: sk_tiempo_vencimiento
+
+	column sk_estado
+		dataType: int64
+		isHidden
+		lineageTag: d33884e9-ea15-4de5-bbb5-3e1171087c8f
+		sourceColumn: sk_estado
+
+	column sk_rango_aging
+		dataType: int64
+		isHidden
+		lineageTag: a47ef38f-5961-4899-97c8-baa7efc79aa6
+		sourceColumn: sk_rango_aging
+
+	column monto_total
+		dataType: decimal
+		formatString: #,##0.00
+		lineageTag: 5095a237-717d-466b-88ba-5cf28e7afa08
+		summarizeBy: sum
+		sourceColumn: monto_total
+
+	column saldo
+		dataType: decimal
+		formatString: #,##0.00
+		lineageTag: f507e6f1-f534-4e99-8e70-79c2c9e24f64
+		summarizeBy: sum
+		sourceColumn: saldo
+
+	column monto_recuperado
+		dataType: decimal
+		formatString: #,##0.00
+		lineageTag: ae7118dd-d93e-4524-8092-84f57d2c8a05
+		summarizeBy: sum
+		sourceColumn: monto_recuperado
+
+	column dias_atraso
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 46672609-39ab-4200-827e-c744293edb2c
+		summarizeBy: none
+		sourceColumn: dias_atraso
+
+	column fecha_corte
+		dataType: dateTime
+		isHidden
+		lineageTag: b5279e3e-6283-4a53-9170-fb01ced030e2
+		sourceColumn: fecha_corte
+
+	partition hecho_honorario = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="hecho_honorario"]}[Data]
+				in
+				    Datos
+

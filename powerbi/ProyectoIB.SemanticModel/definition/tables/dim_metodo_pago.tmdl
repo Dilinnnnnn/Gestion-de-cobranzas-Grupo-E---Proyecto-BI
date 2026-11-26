@@ -1,0 +1,26 @@
+/// Método de pago registrado en el origen.
+table dim_metodo_pago
+	lineageTag: 6d80fe5c-204e-4a91-a726-256f592021a5
+
+	column sk_metodo
+		dataType: int64
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: 00a7dd93-d0cd-43ad-a8d2-0df508cc38e1
+		sourceColumn: sk_metodo
+
+	column metodo
+		dataType: string
+		lineageTag: d2b90e36-6f40-4bad-a5c5-642bde267609
+		sourceColumn: metodo
+
+	partition dim_metodo_pago = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="dim_metodo_pago"]}[Data]
+				in
+				    Datos
+

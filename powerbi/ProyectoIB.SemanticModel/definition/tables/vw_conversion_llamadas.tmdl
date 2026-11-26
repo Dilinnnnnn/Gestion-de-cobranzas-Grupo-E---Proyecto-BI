@@ -1,0 +1,46 @@
+/// Vista analítica: porcentaje de llamadas con pago en el mismo mes, por resultado.
+table vw_conversion_llamadas
+	lineageTag: 936b8844-7284-4a06-a245-12597f19c924
+
+	/// Porcentaje de llamadas cuyo cliente pagó en el mismo mes.
+	measure Pct_Conversion = DIVIDE ( SUM ( vw_conversion_llamadas[llamadas_con_pago_mismo_mes] ), SUM ( vw_conversion_llamadas[llamadas] ), 0 )
+		formatString: 0.0%
+		displayFolder: 01 Indicadores
+		lineageTag: 9b7e4c21-2d3f-4a8b-b6c5-1e0f7a2d3c02
+
+	column resultado
+		dataType: string
+		lineageTag: 535c5fb6-95a8-49be-8be8-4ab6131ae8eb
+		sourceColumn: resultado
+
+	column llamadas
+		dataType: decimal
+		formatString: #,##0
+		lineageTag: 1bc078a0-f781-4562-91ee-62bcb48ef4d0
+		summarizeBy: sum
+		sourceColumn: llamadas
+
+	column llamadas_con_pago_mismo_mes
+		dataType: decimal
+		formatString: #,##0
+		lineageTag: 0b02f88d-3523-45e1-a043-00f1bf772022
+		summarizeBy: sum
+		sourceColumn: llamadas_con_pago_mismo_mes
+
+	column pct_con_pago_mismo_mes
+		dataType: decimal
+		formatString: 0.0
+		isHidden
+		lineageTag: 33c71902-4d67-48a3-8eeb-9effa587fcd5
+		summarizeBy: none
+		sourceColumn: pct_con_pago_mismo_mes
+
+	partition vw_conversion_llamadas = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="vw_conversion_llamadas"]}[Data]
+				in
+				    Datos
+

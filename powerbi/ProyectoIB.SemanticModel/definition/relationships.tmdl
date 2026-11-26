@@ -1,0 +1,61 @@
+relationship Rel_Honorario_Cliente
+	fromColumn: hecho_honorario.sk_cliente
+	toColumn: dim_cliente.sk_cliente
+
+relationship Rel_Honorario_Empresa
+	fromColumn: hecho_honorario.sk_empresa
+	toColumn: dim_empresa.sk_empresa
+
+relationship Rel_Honorario_Estado
+	fromColumn: hecho_honorario.sk_estado
+	toColumn: dim_estado_honorario.sk_estado
+
+relationship Rel_Honorario_Aging
+	fromColumn: hecho_honorario.sk_rango_aging
+	toColumn: dim_rango_aging.sk_rango_aging
+
+relationship Rel_Honorario_Inicio
+	fromColumn: hecho_honorario.sk_tiempo_inicio
+	toColumn: dim_tiempo.sk_tiempo
+
+relationship Rel_Honorario_Vencimiento
+	isActive: false
+	fromColumn: hecho_honorario.sk_tiempo_vencimiento
+	toColumn: dim_tiempo.sk_tiempo
+
+relationship Rel_Pago_Cliente
+	fromColumn: hecho_pago.sk_cliente
+	toColumn: dim_cliente.sk_cliente
+
+relationship Rel_Pago_Empresa
+	fromColumn: hecho_pago.sk_empresa
+	toColumn: dim_empresa.sk_empresa
+
+relationship Rel_Pago_Tiempo
+	fromColumn: hecho_pago.sk_tiempo
+	toColumn: dim_tiempo.sk_tiempo
+
+relationship Rel_Pago_Metodo
+	fromColumn: hecho_pago.sk_metodo
+	toColumn: dim_metodo_pago.sk_metodo
+
+relationship Rel_Gestion_Cliente
+	fromColumn: hecho_gestion.sk_cliente
+	toColumn: dim_cliente.sk_cliente
+
+relationship Rel_Gestion_Empresa
+	fromColumn: hecho_gestion.sk_empresa
+	toColumn: dim_empresa.sk_empresa
+
+relationship Rel_Gestion_Tiempo
+	fromColumn: hecho_gestion.sk_tiempo
+	toColumn: dim_tiempo.sk_tiempo
+
+relationship Rel_Gestion_Actividad
+	fromColumn: hecho_gestion.sk_tipo_actividad
+	toColumn: dim_tipo_actividad.sk_tipo_actividad
+
+relationship Rel_Gestion_Resultado
+	fromColumn: hecho_gestion.sk_resultado
+	toColumn: dim_resultado_llamada.sk_resultado
+

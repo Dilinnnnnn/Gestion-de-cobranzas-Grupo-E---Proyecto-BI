@@ -1,0 +1,26 @@
+/// Tipo de actividad de gestión: llamada, correo u observación.
+table dim_tipo_actividad
+	lineageTag: a1333732-f7da-4b3e-8505-c32f7ff85b5f
+
+	column sk_tipo_actividad
+		dataType: int64
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: e1ec3ae8-28c8-403d-aa76-6b3b8eacf89a
+		sourceColumn: sk_tipo_actividad
+
+	column tipo
+		dataType: string
+		lineageTag: 4c686360-f307-4342-8d59-dd5db4c3f468
+		sourceColumn: tipo
+
+	partition dim_tipo_actividad = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="dim_tipo_actividad"]}[Data]
+				in
+				    Datos
+

@@ -1,0 +1,77 @@
+/// Calendario diario 2025-2026. Tabla de fechas del modelo.
+table dim_tiempo
+	lineageTag: ed0ac8b6-6bbe-44a6-9a83-6e24c74ba018
+	dataCategory: Time
+
+	column sk_tiempo
+		dataType: int64
+		isHidden
+		isKey
+		isNullable: false
+		lineageTag: 49ee53cf-c3ea-406b-9982-88c90b33b606
+		sourceColumn: sk_tiempo
+
+	column fecha
+		dataType: dateTime
+		isUnique
+		lineageTag: 42cbbc33-dae0-4b72-bf03-43b0dd3bb4a5
+		sourceColumn: fecha
+
+	column anio
+		dataType: int64
+		lineageTag: 38e41dc5-dc47-42ee-a17c-e0f893c8fc8e
+		sourceColumn: anio
+
+	column trimestre
+		dataType: int64
+		lineageTag: dc095552-3838-4076-8c21-2d8d1c1cc553
+		sourceColumn: trimestre
+
+	column mes
+		dataType: int64
+		lineageTag: a6b69095-20e9-46a5-b4c2-7605929374e1
+		sourceColumn: mes
+
+	column nombre_mes
+		dataType: string
+		lineageTag: be6bdf49-4c13-440f-9baa-5ba80f9e946f
+		sourceColumn: nombre_mes
+		sortByColumn: mes
+
+	column dia
+		dataType: int64
+		lineageTag: 508ea554-0f6f-4191-8ec7-9a2c14e16c1b
+		sourceColumn: dia
+
+	column dia_semana
+		dataType: int64
+		isHidden
+		lineageTag: ea1a0235-aafe-4aaf-a410-16a2d8a33b59
+		sourceColumn: dia_semana
+
+	column nombre_dia
+		dataType: string
+		isHidden
+		lineageTag: 73461c2b-71e0-459f-ae90-c5d0738880f2
+		sourceColumn: nombre_dia
+
+	column anio_mes
+		dataType: string
+		lineageTag: 184bca40-4b36-4d29-aac7-c58b46aa06a1
+		sourceColumn: anio_mes
+
+	column es_fin_semana
+		dataType: boolean
+		isHidden
+		lineageTag: 7dd28517-d6fb-4090-9e1e-ad5d700d6bbd
+		sourceColumn: es_fin_semana
+
+	partition dim_tiempo = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dw_cobranza"),
+				    Datos = Origen{[Schema="dw",Item="dim_tiempo"]}[Data]
+				in
+				    Datos
+
