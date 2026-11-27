@@ -299,4 +299,3 @@ La matriz OLAP en el dashboard (visual 6) permite hacer drill-down desde Empresa
 /powerbi/       proyecto de Power BI (.pbip, modelo semántico y reporte)
 /origen/        u898049063_abmlaw_db.sql
 ```
-No suban `kettle.properties` ni contraseñas.
