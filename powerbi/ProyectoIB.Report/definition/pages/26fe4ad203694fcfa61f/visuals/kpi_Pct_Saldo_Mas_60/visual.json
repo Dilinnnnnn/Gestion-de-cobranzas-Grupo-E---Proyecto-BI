@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "kpi_Pct_Saldo_Mas_60",
   "position": {
-    "x": 273,
-    "y": 84,
-    "z": 3,
-    "height": 88,
-    "width": 236,
-    "tabOrder": 3
+    "x": 272.85714285714289,
+    "y": 58.571428571428577,
+    "z": 1000,
+    "height": 100.78740157480314,
+    "width": 248.60892388451444,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "card",
@@ -54,13 +54,6 @@
                   }
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         }
@@ -95,7 +88,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#DFE6EE'"
                     }
                   }
                 }
@@ -174,13 +167,6 @@
                       "Value": "'#1D2B3A'"
                     }
                   }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             }

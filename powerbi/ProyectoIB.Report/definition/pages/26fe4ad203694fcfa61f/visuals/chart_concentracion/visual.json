@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "chart_concentracion",
   "position": {
     "x": 24,
     "y": 252,
-    "z": 20,
+    "z": 9000,
     "height": 380,
     "width": 608,
-    "tabOrder": 11
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -29,6 +29,38 @@
               "queryRef": "dim_empresa.nombre",
               "nativeQueryRef": "nombre",
               "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hecho_honorario"
+                    }
+                  },
+                  "Property": "Honorarios"
+                }
+              },
+              "queryRef": "hecho_honorario.Honorarios",
+              "nativeQueryRef": "Honorarios"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hecho_honorario"
+                    }
+                  },
+                  "Property": "Honorarios_Con_Saldo"
+                }
+              },
+              "queryRef": "hecho_honorario.Honorarios_Con_Saldo",
+              "nativeQueryRef": "Honorarios_Con_Saldo"
             }
           ]
         },
@@ -89,7 +121,7 @@
                     "Entity": "hecho_honorario"
                   }
                 },
-                "Property": "Saldo_Pendiente"
+                "Property": "Monto_Inicial"
               }
             },
             "direction": "Descending"
@@ -134,13 +166,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         }
@@ -169,10 +194,10 @@
                 }
               }
             },
-            "fontFamily": {
+            "showGradientLegend": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                  "Value": "true"
                 }
               }
             }
@@ -196,13 +221,6 @@
                 }
               }
             },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
-                }
-              }
-            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -212,6 +230,20 @@
                       "Percent": -0.5
                     }
                   }
+                }
+              }
+            },
+            "outerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "12L"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "28L"
                 }
               }
             }
@@ -235,13 +267,6 @@
                 }
               }
             },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
-                }
-              }
-            },
             "labelColor": {
               "solid": {
                 "color": {
@@ -249,6 +274,18 @@
                     "ThemeDataColor": {
                       "ColorId": 5,
                       "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
                     }
                   }
                 }
@@ -264,10 +301,18 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#9DB4CF'"
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
                     }
                   }
+                }
+              }
+            },
+            "fillTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
                 }
               }
             }
@@ -312,6 +357,26 @@
             "metadata": "hecho_honorario.Total_Recuperado"
           }
         }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "clusteredGapSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "34D"
+                }
+              }
+            },
+            "clusteredGapOverlaps": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -330,7 +395,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#DFE6EE'"
                     }
                   }
                 }
@@ -411,11 +476,17 @@
                   }
                 }
               }
-            },
-            "fontFamily": {
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                  "Value": "false"
                 }
               }
             }

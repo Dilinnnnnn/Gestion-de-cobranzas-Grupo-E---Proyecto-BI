@@ -1,18 +1,37 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "matrix_olap",
   "position": {
-    "x": 24,
-    "y": 152,
-    "z": 20,
-    "height": 500,
-    "width": 1232,
-    "tabOrder": 6
+    "x": 24.285714285714288,
+    "y": 150,
+    "z": 4000,
+    "height": 501.42857142857144,
+    "width": 1231.4285714285716,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_rango_aging"
+                    }
+                  },
+                  "Property": "rango"
+                }
+              },
+              "queryRef": "dim_rango_aging.rango",
+              "nativeQueryRef": "rango",
+              "active": true
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -43,25 +62,6 @@
               },
               "queryRef": "dim_cliente.cliente_anonimo",
               "nativeQueryRef": "cliente_anonimo",
-              "active": true
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_rango_aging"
-                    }
-                  },
-                  "Property": "rango"
-                }
-              },
-              "queryRef": "dim_rango_aging.rango",
-              "nativeQueryRef": "rango",
               "active": true
             }
           ]
@@ -106,31 +106,108 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_rango_aging"
-                  }
-                },
-                "Property": "orden"
-              }
-            },
-            "direction": "Ascending"
-          },
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
                     "Entity": "dim_empresa"
                   }
                 },
                 "Property": "nombre"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_cliente"
+                  }
+                },
+                "Property": "cliente_anonimo"
+              }
+            },
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "dim_empresa.nombre"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_empresa"
+                    }
+                  },
+                  "Property": "nombre"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "dim_cliente.cliente_anonimo"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'EMPRESA DEMO 2'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'EMPRESA DEMO 3'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'EMPRESA DEMO 1'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'EMPRESA DEMO 4'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
     "objects": {
       "grid": [
         {
@@ -166,8 +243,8 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 5,
-                      "Percent": 0.4
+                      "ColorId": 1,
+                      "Percent": 0.2
                     }
                   }
                 }
@@ -195,7 +272,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "13D"
                 }
               }
             },
@@ -203,6 +280,13 @@
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            },
+            "outlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }
@@ -218,13 +302,6 @@
                   "Value": "11D"
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         },
@@ -234,13 +311,6 @@
               "expr": {
                 "Literal": {
                   "Value": "11D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -305,13 +375,6 @@
                 }
               }
             },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
-                }
-              }
-            },
             "backColor": {
               "solid": {
                 "color": {
@@ -360,13 +423,6 @@
               "expr": {
                 "Literal": {
                   "Value": "11D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             },
@@ -488,7 +544,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#FBF2FD'"
                     }
                   }
                 }
@@ -567,13 +623,6 @@
                       "Value": "'#1D2B3A'"
                     }
                   }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             }

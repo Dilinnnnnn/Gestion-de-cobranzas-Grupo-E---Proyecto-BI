@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "hallazgo",
   "position": {
-    "x": 24,
-    "y": 644,
-    "z": 40,
-    "height": 64,
-    "width": 1232,
-    "tabOrder": 13
+    "x": 23.397849462365592,
+    "y": 642.752688172043,
+    "z": 13000,
+    "height": 44.043010752688176,
+    "width": 1233.2043010752689,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,9 +21,9 @@
                   {
                     "value": "Hallazgo (corte 21/11/2026, todas las empresas): el 77 % del saldo pendiente corresponde a honorarios con más de 60 días de atraso, y solo el 23,75 % de los honorarios está pagado por completo.",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "13pt",
-                      "color": "#1D2B3A"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "11pt",
+                      "color": "#1d2b3a"
                     }
                   }
                 ]

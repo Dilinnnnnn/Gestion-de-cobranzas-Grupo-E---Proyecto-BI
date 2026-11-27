@@ -14,8 +14,14 @@ table dim_tiempo
 	column fecha
 		dataType: dateTime
 		isUnique
+		formatString: Long Date
 		lineageTag: 42cbbc33-dae0-4b72-bf03-43b0dd3bb4a5
+		summarizeBy: none
 		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	column anio
 		dataType: int64

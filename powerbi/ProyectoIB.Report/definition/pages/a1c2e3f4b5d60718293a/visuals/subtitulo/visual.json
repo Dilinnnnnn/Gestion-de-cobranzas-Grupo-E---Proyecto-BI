@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "subtitulo",
   "position": {
-    "x": 24,
-    "y": 50,
-    "z": 31,
-    "height": 24,
-    "width": 1000,
-    "tabOrder": 1
+    "x": 594.28571428571433,
+    "y": 10,
+    "z": 11000,
+    "height": 64.285714285714292,
+    "width": 625.71428571428578,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,9 +21,9 @@
                   {
                     "value": "Corte de datos: 21/11/2026 · Noviembre incluye solo hasta el 21 · Los filtros afectan a pagos y gestiones",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#5B6B7C"
+                      "color": "#5b6b7c"
                     }
                   }
                 ]

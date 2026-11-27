@@ -14,26 +14,28 @@ table vw_conversion_llamadas
 		sourceColumn: resultado
 
 	column llamadas
-		dataType: decimal
+		dataType: double
 		formatString: #,##0
 		lineageTag: 1bc078a0-f781-4562-91ee-62bcb48ef4d0
 		summarizeBy: sum
 		sourceColumn: llamadas
 
 	column llamadas_con_pago_mismo_mes
-		dataType: decimal
+		dataType: double
 		formatString: #,##0
 		lineageTag: 0b02f88d-3523-45e1-a043-00f1bf772022
 		summarizeBy: sum
 		sourceColumn: llamadas_con_pago_mismo_mes
 
 	column pct_con_pago_mismo_mes
-		dataType: decimal
-		formatString: 0.0
+		dataType: double
 		isHidden
+		formatString: 0.0
 		lineageTag: 33c71902-4d67-48a3-8eeb-9effa587fcd5
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: pct_con_pago_mismo_mes
+
+		annotation SummarizationSetBy = Automatic
 
 	partition vw_conversion_llamadas = m
 		mode: import

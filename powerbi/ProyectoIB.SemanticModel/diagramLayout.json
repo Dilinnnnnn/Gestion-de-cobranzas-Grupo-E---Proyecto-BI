@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 518.48580537409373,
+            "y": 895.19174358792441
+          },
+          "nodeIndex": "dim_cliente",
+          "nodeLineageTag": "e77d5687-9566-44ed-935b-b6ef7f274b28",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 909.66175607042862,
+            "y": 892.36648355089039
+          },
+          "nodeIndex": "dim_empresa",
+          "nodeLineageTag": "b25288e4-d6da-4713-a256-080465756773",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1451.6301719238575,
+            "y": 892.88948491290432
+          },
+          "nodeIndex": "dim_estado_honorario",
+          "nodeLineageTag": "f2254604-7bcc-4df2-abdc-321915b1cd0c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1458.6686393894572,
+            "y": 259.65884252419124
+          },
+          "nodeIndex": "dim_metodo_pago",
+          "nodeLineageTag": "6d80fe5c-204e-4a91-a726-256f592021a5",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 369.58011387592774,
+            "y": 219.70584923739273
+          },
+          "nodeIndex": "dim_rango_aging",
+          "nodeLineageTag": "49c4ae87-0fd5-419e-8281-c28beac92281",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 247.37322917624374,
+            "y": 708.04929503902326
+          },
+          "nodeIndex": "dim_resultado_llamada",
+          "nodeLineageTag": "183425c7-aeed-4687-992f-b9ab7392f752",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 934.1695760099426,
+            "y": 67.796538674728566
+          },
+          "nodeIndex": "dim_tiempo",
+          "nodeLineageTag": "ed0ac8b6-6bbe-44a6-9a83-6e24c74ba018",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1508.5740681304737,
+            "y": 569.43037099877711
+          },
+          "nodeIndex": "dim_tipo_actividad",
+          "nodeLineageTag": "a1333732-f7da-4b3e-8505-c32f7ff85b5f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1204.1930420496151,
+            "y": 476.04142649770597
+          },
+          "nodeIndex": "hecho_gestion",
+          "nodeLineageTag": "eebfcfeb-c1d9-46d2-9dff-6775308e60e7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 650.21463643934226,
+            "y": 479.89698067748094
+          },
+          "nodeIndex": "hecho_honorario",
+          "nodeLineageTag": "c885fa51-736b-410e-81d3-4be90f5fa244",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 925.22203892232164,
+            "y": 482.82946242277222
+          },
+          "nodeIndex": "hecho_pago",
+          "nodeLineageTag": "e6877702-cea5-48e3-a214-a3dab286f055",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1435.9582127204033,
+            "y": 0
+          },
+          "nodeIndex": "vw_conversion_llamadas",
+          "nodeLineageTag": "936b8844-7284-4a06-a245-12597f19c924",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 40.0525547248832,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

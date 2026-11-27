@@ -73,60 +73,81 @@ table hecho_honorario
 		isKey
 		isNullable: false
 		lineageTag: 6552cc61-8b7f-40ae-91b9-a120429ae5ad
+		summarizeBy: sum
 		sourceColumn: id_honorario
+
+		annotation SummarizationSetBy = Automatic
 
 	column sk_cliente
 		dataType: int64
 		isHidden
 		lineageTag: 55afe937-3d8d-4317-be1e-0c3932d82753
+		summarizeBy: none
 		sourceColumn: sk_cliente
+
+		annotation SummarizationSetBy = Automatic
 
 	column sk_empresa
 		dataType: int64
 		isHidden
 		lineageTag: b19492f9-c306-4a7f-9de9-b45a35def341
+		summarizeBy: none
 		sourceColumn: sk_empresa
+
+		annotation SummarizationSetBy = Automatic
 
 	column sk_tiempo_inicio
 		dataType: int64
 		isHidden
 		lineageTag: fa482100-cb4c-419a-a40e-8da0a903b6c9
+		summarizeBy: none
 		sourceColumn: sk_tiempo_inicio
+
+		annotation SummarizationSetBy = Automatic
 
 	column sk_tiempo_vencimiento
 		dataType: int64
 		isHidden
 		lineageTag: a2dbeafa-a019-4028-9fa7-2fcdef304f9a
+		summarizeBy: sum
 		sourceColumn: sk_tiempo_vencimiento
+
+		annotation SummarizationSetBy = Automatic
 
 	column sk_estado
 		dataType: int64
 		isHidden
 		lineageTag: d33884e9-ea15-4de5-bbb5-3e1171087c8f
+		summarizeBy: none
 		sourceColumn: sk_estado
+
+		annotation SummarizationSetBy = Automatic
 
 	column sk_rango_aging
 		dataType: int64
 		isHidden
 		lineageTag: a47ef38f-5961-4899-97c8-baa7efc79aa6
+		summarizeBy: none
 		sourceColumn: sk_rango_aging
 
+		annotation SummarizationSetBy = Automatic
+
 	column monto_total
-		dataType: decimal
+		dataType: double
 		formatString: #,##0.00
 		lineageTag: 5095a237-717d-466b-88ba-5cf28e7afa08
 		summarizeBy: sum
 		sourceColumn: monto_total
 
 	column saldo
-		dataType: decimal
+		dataType: double
 		formatString: #,##0.00
 		lineageTag: f507e6f1-f534-4e99-8e70-79c2c9e24f64
 		summarizeBy: sum
 		sourceColumn: saldo
 
 	column monto_recuperado
-		dataType: decimal
+		dataType: double
 		formatString: #,##0.00
 		lineageTag: ae7118dd-d93e-4524-8092-84f57d2c8a05
 		summarizeBy: sum
@@ -136,14 +157,27 @@ table hecho_honorario
 		dataType: int64
 		formatString: #,##0
 		lineageTag: 46672609-39ab-4200-827e-c744293edb2c
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: dias_atraso
+
+		annotation SummarizationSetBy = Automatic
 
 	column fecha_corte
 		dataType: dateTime
 		isHidden
+		formatString: Long Date
 		lineageTag: b5279e3e-6283-4a53-9170-fb01ced030e2
+		summarizeBy: none
 		sourceColumn: fecha_corte
+
+		variation Variation
+			isDefault
+			relationship: bfb3b3cf-4c84-4f70-990a-063deb5cdc59
+			defaultHierarchy: LocalDateTable_c363ab71-50d5-4650-896b-a2ecf3ad6f2f.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
 
 	partition hecho_honorario = m
 		mode: import

@@ -59,3 +59,8 @@ relationship Rel_Gestion_Resultado
 	fromColumn: hecho_gestion.sk_resultado
 	toColumn: dim_resultado_llamada.sk_resultado
 
+relationship bfb3b3cf-4c84-4f70-990a-063deb5cdc59
+	joinOnDateBehavior: datePartOnly
+	fromColumn: hecho_honorario.fecha_corte
+	toColumn: LocalDateTable_c363ab71-50d5-4650-896b-a2ecf3ad6f2f.Date
+

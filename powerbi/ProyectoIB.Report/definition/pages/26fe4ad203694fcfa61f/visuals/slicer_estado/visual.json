@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicer_estado",
   "position": {
-    "x": 336,
-    "y": 184,
-    "z": 11,
-    "height": 56,
-    "width": 296,
-    "tabOrder": 8
+    "x": 318.57142857142861,
+    "y": 177.14285714285717,
+    "z": 6000,
+    "height": 55.714285714285715,
+    "width": 321.42857142857144,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "slicer",
@@ -77,15 +77,13 @@
                   "Value": "'Estado del honorario'"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -105,7 +103,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#DFE6EE'"
                     }
                   }
                 }

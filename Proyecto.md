@@ -96,8 +96,6 @@ Después de correr el Job se ejecuta `sql/06_validaciones.sql` en PostgreSQL (`p
 
 Los valores del aging corresponden a `FECHA_CORTE = 2026-11-21`.
 
-> **Nota:** La profesora verá ejecutar el Job `job_carga_cobranza.kjb` en Spoon en vivo (todos los pasos en verde). La transformación `02_stg_cliente` muestra el paso de anonimización (hash SHA-256 + seudónimo). El script `sql/06_validaciones.sql` devuelve 16/16 OK.
-
 ---
 
 ## 4. Implementación en PostgreSQL

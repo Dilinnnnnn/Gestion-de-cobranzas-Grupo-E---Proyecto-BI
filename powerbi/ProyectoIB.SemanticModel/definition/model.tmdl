@@ -9,7 +9,9 @@ model ProyectoIB
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_ProTooling = ["MCP-PBIModeling"]
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["dim_cliente","dim_empresa","dim_estado_honorario","dim_metodo_pago","dim_rango_aging","dim_resultado_llamada","dim_tiempo","dim_tipo_actividad","hecho_honorario","hecho_pago","hecho_gestion","vw_conversion_llamadas"]
 
 ref table dim_cliente
 ref table dim_empresa
@@ -23,6 +25,8 @@ ref table hecho_honorario
 ref table hecho_pago
 ref table hecho_gestion
 ref table vw_conversion_llamadas
+ref table DateTableTemplate_43fa9fda-4e03-4e3c-b32d-03ae2d020a54
+ref table LocalDateTable_c363ab71-50d5-4650-896b-a2ecf3ad6f2f
 
 ref cultureInfo es-EC
 

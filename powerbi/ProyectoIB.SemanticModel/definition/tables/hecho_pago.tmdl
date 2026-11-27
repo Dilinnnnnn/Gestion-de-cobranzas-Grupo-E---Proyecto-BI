@@ -46,7 +46,7 @@ table hecho_pago
 		sourceColumn: sk_metodo
 
 	column monto
-		dataType: decimal
+		dataType: double
 		formatString: #,##0.00
 		lineageTag: 55bdbd48-9fa4-44b9-a1e1-b9b5f474ef02
 		summarizeBy: sum

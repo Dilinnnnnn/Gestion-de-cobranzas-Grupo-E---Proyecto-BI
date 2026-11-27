@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "chart_aging",
   "position": {
     "x": 648,
     "y": 252,
-    "z": 21,
+    "z": 10000,
     "height": 380,
     "width": 608,
-    "tabOrder": 12
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "columnChart",
@@ -29,24 +29,6 @@
               "queryRef": "dim_rango_aging.rango",
               "nativeQueryRef": "rango",
               "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "hecho_honorario"
-                    }
-                  },
-                  "Property": "Saldo_En_Mora"
-                }
-              },
-              "queryRef": "hecho_honorario.Saldo_En_Mora",
-              "nativeQueryRef": "Saldo_En_Mora"
             }
           ]
         },
@@ -79,6 +61,24 @@
               },
               "queryRef": "hecho_honorario.Pct_Saldo_Mas_60",
               "nativeQueryRef": "Pct_Saldo_Mas_60"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hecho_honorario"
+                    }
+                  },
+                  "Property": "Saldo_En_Mora"
+                }
+              },
+              "queryRef": "hecho_honorario.Saldo_En_Mora",
+              "nativeQueryRef": "Saldo_En_Mora"
             }
           ]
         }
@@ -129,13 +129,6 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             }
@@ -241,7 +234,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#DFE6EE'"
                     }
                   }
                 }
@@ -322,11 +315,17 @@
                   }
                 }
               }
-            },
-            "fontFamily": {
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                  "Value": "false"
                 }
               }
             }

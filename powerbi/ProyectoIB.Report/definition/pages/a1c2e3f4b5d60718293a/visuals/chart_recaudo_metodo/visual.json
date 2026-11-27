@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "chart_recaudo_metodo",
   "position": {
     "x": 24,
     "y": 252,
-    "z": 20,
+    "z": 7000,
     "height": 224,
     "width": 608,
-    "tabOrder": 10
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "columnChart",
@@ -118,13 +118,6 @@
                   "Value": "11D"
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         }
@@ -232,7 +225,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#DFE1EE'"
                     }
                   }
                 }
@@ -313,11 +306,17 @@
                   }
                 }
               }
-            },
-            "fontFamily": {
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+                  "Value": "false"
                 }
               }
             }

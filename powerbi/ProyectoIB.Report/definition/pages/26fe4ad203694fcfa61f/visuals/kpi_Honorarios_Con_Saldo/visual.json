@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "kpi_Honorarios_Con_Saldo",
   "position": {
-    "x": 771,
-    "y": 84,
-    "z": 5,
-    "height": 88,
-    "width": 236,
-    "tabOrder": 5
+    "x": 777.14285714285722,
+    "y": 57.142857142857146,
+    "z": 3000,
+    "height": 98.540145985401466,
+    "width": 236.49635036496352,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -54,13 +54,6 @@
                   }
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
-                }
-              }
             }
           }
         }
@@ -95,7 +88,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#DFE6EE'"
                     }
                   }
                 }
@@ -174,13 +167,6 @@
                       "Value": "'#1D2B3A'"
                     }
                   }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
                 }
               }
             }

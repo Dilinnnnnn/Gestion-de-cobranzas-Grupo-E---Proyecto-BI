@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "subtitulo",
   "position": {
-    "x": 24,
-    "y": 50,
-    "z": 31,
-    "height": 24,
-    "width": 1000,
-    "tabOrder": 1
+    "x": 842.22222222222217,
+    "y": 10,
+    "z": 12000,
+    "height": 64.444444444444443,
+    "width": 428.88888888888886,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Corte de datos: 21/11/2026 · Datos sintéticos · Los filtros de esta página afectan a los honorarios",
+                    "value": "Corte de datos: 21/11/2026 ·  Los filtros de esta página afectan a los honorarios",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#5B6B7C"
+                      "color": "#5b6b7c"
                     }
                   }
                 ]

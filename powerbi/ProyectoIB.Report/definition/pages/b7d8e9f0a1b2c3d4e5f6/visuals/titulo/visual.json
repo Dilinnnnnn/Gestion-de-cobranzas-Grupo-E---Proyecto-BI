@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "titulo",
   "position": {
     "x": 24,
     "y": 10,
-    "z": 30,
+    "z": 5000,
     "height": 40,
     "width": 900,
     "tabOrder": 0
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Análisis OLAP: empresa × antigüedad de cartera",
+                    "value": "Análisis OLAP:   Empresa × antigüedad de cartera",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "22pt",
-                      "color": "#1D2B3A"
+                      "color": "#1d2b3a"
                     }
                   }
                 ]
